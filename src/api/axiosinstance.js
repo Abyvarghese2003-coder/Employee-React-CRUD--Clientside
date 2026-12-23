@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const axiosInstance=axios.create({
-    baseURL:"https://employee-crud-serverside.onrender.com/employees",
-    timeout:3000
+    baseURL:"https://employee-crud-serverside.onrender.com",
+    timeout:30000
 })
 // global error handling protion
 
@@ -31,9 +31,9 @@ axiosInstance.interceptors.response.use(
                 console.log("Error"+error.message);
                 
             }
-            return Promise.reject(error)
+           
                 
-        }
+        } return Promise.reject(error)
     }
 )
 export default axiosInstance
